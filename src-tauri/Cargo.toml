@@ -3,6 +3,7 @@ name = "phase-noise-workbench"
 version = "1.0.0"
 description = "Phase noise analysis and ideal frequency scaling desktop application"
 authors = ["Ricgeek"]
+license = "MIT"
 edition = "2024"
 rust-version = "1.92"
 

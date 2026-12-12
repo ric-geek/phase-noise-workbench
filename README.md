@@ -167,3 +167,28 @@ Numerical analysis and plotting run in the TypeScript frontend. Rust supplies th
 Keep changes focused and include steps to reproduce reported issues. Before proposing a change, run `npm run build` and check the affected workflow in `npm run tauri dev`.
 
 Created by **Ricgeek**.
+
+## License
+
+Licensed under the [MIT License](LICENSE). Copyright (c) 2026 Ricgeek.
+Third-party dependencies retain their respective licenses.
+
+## Automated releases
+
+Pushing a version tag such as `v1.0.0` triggers the release workflow. The tag
+must match the version in the npm manifests, Cargo manifest, and Tauri configuration.
+The workflow builds Windows x64, Linux x64, and macOS Apple Silicon installers,
+attaches them to a draft release, and publishes it only after all three builds succeed.
+If a build fails, the release remains a draft; inspect the Actions logs and rerun
+the failed jobs after resolving the cause.
+
+| Platform | Release bundles |
+| --- | --- |
+| Windows x64 | NSIS `.exe` and MSI `.msi` installers |
+| Linux x64 | `.AppImage`, `.deb`, and `.rpm` packages |
+| macOS Apple Silicon | `.dmg` and application bundle archive |
+
+Windows installers are unsigned. macOS bundles use an ad-hoc signature and are
+not notarized by Apple, so operating-system verification prompts may appear.
+No signing certificates or additional GitHub secrets are required for these builds;
+the workflow uses the repository's automatic `GITHUB_TOKEN`.
