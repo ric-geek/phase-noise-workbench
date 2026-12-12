@@ -1,119 +1,169 @@
-# Ricgeek Website
+# Phase Noise Workbench
 
-A three-page RF tool site built with TypeScript, Tailwind CSS, and ECharts. The home page links to the phase noise viewer and an ideal phase noise scaling tool. Designed for recent Chrome and Firefox versions.
+A desktop toolkit for visualizing RF phase noise measurements, calculating integrated noise and RMS jitter, and comparing ideal frequency-scaled traces. Built with Tauri 2, Rust, TypeScript, Vite, Tailwind CSS, and Apache ECharts.
 
-## Run locally
+Analysis runs locally on your computer. No account or remote analysis service is required.
 
-```bash
-npm install
-npm run dev
-```
+![Phase Noise Viewer with two example traces and integrated RMS phase](docs/images/viewer.png)
 
-Open the local URL shown by Vite. To create and preview a production build:
+## Features
 
-```bash
-npm run build
-npm run preview
-```
+### Phase Noise Viewer
 
-The generated `dist/` directory can be served by any static web server. Open `/` for the home page, `/viewer.html` for the measurement viewer, or `/scaling.html` for the scaling tool.
+- Compare multiple phase noise traces on a logarithmic offset-frequency axis.
+- Edit trace names and colors, add or remove trace columns, and add rows in batches of 100.
+- Paste rectangular spreadsheet data; the table expands automatically.
+- Switch axis labels between decimal and scientific notation.
+- Toggle traces in the legend, inspect values with tooltips, zoom with the mouse wheel, and select a zoom region with the right mouse button.
+- Calculate integrated SSB noise power in dBc, RMS phase in degrees, or RMS timing jitter in seconds.
+- Integrate each trace over its full measured range or a custom offset interval.
 
-## Desktop app: Phase Noise Workbench
+### Phase Noise Scaling
 
-The same frontend runs as **Phase Noise Workbench**, a desktop app made by Ricgeek with [Tauri](https://v2.tauri.app/). Desktop builds use their own name, logo, icon, and application identifier. The website build and the Docker deploy keep the Ricgeek Website branding.
+- Set source and target carrier frequencies independently in Hz, kHz, MHz, or GHz.
+- Overlay the original trace and its ideally scaled result at the same offsets.
+- View the carrier ratio and noise shift as inputs change.
+- Copy valid offset/scaled-noise pairs to the clipboard.
+- Use legend, tooltip, notation, and zoom controls.
+
+## Screenshots and demonstration
+
+These are real captures of the Windows Tauri application. The curves use illustrative example data, not instrument measurements.
+
+### Tool selection
+
+![Phase Noise Workbench home screen](docs/images/home.png)
+
+### Ideal frequency scaling
+
+Scaling from 3 GHz to 6 GHz adds approximately 6.02 dB:
+
+![Original and scaled phase noise at 3 GHz and 6 GHz](docs/images/scaling.png)
+
+### Animated demonstration
+
+This looping screenshot sequence shows the running application with a fixed 3 GHz source and targets of 1.5, 3, 6, and 12 GHz. Each frame is an actual application capture, with pauses for readability.
+
+![Real application captures showing changes in ideal phase noise scaling](docs/images/scaling-demo.gif)
+
+## Getting started
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) (and `npm`)
-- [Rust](https://rustup.rs/) (`rustup` with the default stable toolchain)
-- **Windows:** [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) (or Visual Studio) with the **Desktop development with C++** workload (MSVC `link.exe` and Windows SDK). Windows 10 and 11 already include WebView2, which the app uses to render the interface.
-- **Linux:** WebKitGTK and build dependencies required by Tauri v2 (see the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/)).
-- **macOS:** Xcode Command Line Tools (`xcode-select --install`).
+- Node.js and npm compatible with the project's Vite dependency (see `package-lock.json`).
+- Stable Rust supporting version 1.92 or newer, as required by `src-tauri/Cargo.toml`.
+- Native dependencies for your platform:
 
-### Development
+| Platform | Requirements |
+| --- | --- |
+| Windows | MSVC C++ build tools, Windows SDK, and Microsoft Edge WebView2 Runtime |
+| macOS | Xcode Command Line Tools and the Tauri platform prerequisites |
+| Linux | WebKitGTK and the distribution-specific Tauri build dependencies |
+
+See the [Tauri 2 prerequisites](https://v2.tauri.app/start/prerequisites/) for platform setup. Screenshots were captured on Windows; other platforms have not been validated by these captures.
+
+### Run the desktop application
+
+From the repository root:
 
 ```bash
-npm install
+npm ci
 npm run tauri dev
 ```
 
-`npm run tauri dev` starts Vite on port 5173 and opens the Phase Noise Workbench window. `npm run dev` by itself still serves the website for a browser.
+Tauri starts Vite on port 5173 and opens the desktop window. That port must be available.
 
-### Building an installer
+### Build the desktop application
 
-1. Install dependencies (if not already done):
+```bash
+npm run tauri build
+```
 
-   ```bash
-   npm install
-   ```
+This checks TypeScript and builds the frontend before compiling and bundling the native app. Output is written under `src-tauri/target/release/`, with installers in `src-tauri/target/release/bundle/`. On Windows, the executable is `phase-noise-workbench.exe`; installer bundles are generated in the corresponding `msi/` and `nsis/` directories when those bundle tools are available.
 
-2. Run the release build:
+If a Windows build cannot find `link.exe`, use the **x64 Native Tools Command Prompt for Visual Studio** or initialize the MSVC environment in your terminal.
 
-   ```bash
-   npm run tauri build
-   ```
+### Development commands
 
-   **Windows note (`link.exe` not found):** If you run `npm run tauri build` from a standard terminal and Cargo fails because `link.exe` is not in `PATH`, run the build from **x64 Native Tools Command Prompt for VS**, or initialize the MSVC environment first in `cmd.exe` (adjust the Visual Studio path/edition if needed):
+| Command | Purpose |
+| --- | --- |
+| `npm run tauri dev` | Run the desktop app with the frontend development server |
+| `npm run tauri build` | Build and bundle the desktop app |
+| `npm run build` | Type-check TypeScript and build the frontend |
+| `npm run dev` | Run only the Vite frontend server for UI development |
+| `npm run preview` | Preview the built frontend locally |
 
-   ```bat
-   call "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvars64.bat"
-   npm run tauri build
-   ```
+## Working with measurement data
 
-   On the first build, Cargo downloads and compiles the Rust crates, and Tauri automatically downloads NSIS and WiX if they are not already installed.
+Open **Viewer** and paste numeric values into the first offset cell. The first column holds positive frequency offsets in Hz; each additional column holds a trace in dBc/Hz. Paste numeric rows without headers, then edit column names separately.
 
-3. Find the generated binaries and installers under `src-tauri/target/release/`:
-   - Executable: `src-tauri/target/release/phase-noise-workbench.exe` (on Windows)
-   - Installers: `src-tauri/target/release/bundle/` (on Windows: `.msi` under `bundle/msi/` and `-setup.exe` under `bundle/nsis/`)
+Copy this tab-separated block to reproduce the demonstration traces:
 
-The desktop application identifier is `com.phasenoise.workbench`. Since it differs from the earlier Ricgeek identifier, a previously installed desktop build may appear as a separate application and can be uninstalled manually.
+```text
+10	-62	-68
+30	-77	-82
+100	-92	-98
+300	-103	-109
+1000	-112	-119
+3000	-119	-126
+10000	-128	-134
+30000	-136	-141
+100000	-143	-147
+300000	-148	-151
+1000000	-151	-154
+```
 
-## Deploy on a Docker VPS by IP address
+The table starts with 100 rows and one trace column. Pasting supports tabs, semicolons, or whitespace as column separators. Numbers support decimal points, decimal commas, and scientific notation such as `1e6`. Comma-separated CSV is not a supported column delimiter. Blank or invalid values and non-positive offsets are omitted from the corresponding plotted trace. Valid points are sorted by frequency.
 
-The included `Dockerfile` builds the site with Node and serves it with Nginx. Docker Compose publishes Nginx on port 8080 of the VPS. This leaves ports 80 and 443 available to an existing Caddy installation (for example, one serving ntfy).
+For **Scaling**, paste just the first two columns: offset and original noise. The third column is calculated automatically. **Copy scaled data** copies valid, frequency-sorted offset/scaled-noise pairs without headers.
 
-1. On your computer, commit and push the finished project when you are ready. The project files needed on the VPS are `Dockerfile`, `compose.yaml`, `nginx.conf`, `package.json`, `package-lock.json`, `index.html`, `viewer.html`, `scaling.html`, `tsconfig.json`, `vite.config.ts`, `public/`, and `src/`.
-2. On the VPS, clone the repository or update an existing checkout. Replace `<GIT_REPO_URL>` and `<SITE_DIRECTORY>` with your values:
+Data lives in the current page's memory. There is no implemented project save/load workflow or direct measurement-file import. Retain the original data before reloading, closing the app, or navigating between tools.
 
-   ```bash
-   git clone <GIT_REPO_URL> <SITE_DIRECTORY>
-   cd <SITE_DIRECTORY>
-   ```
+## Calculation model
 
-   For an existing checkout, run `git pull` from that directory instead of cloning again.
-3. Check that Docker and its Compose plugin are available with `docker --version` and `docker compose version`.
-4. Start the website from the project directory:
+### Integrated phase noise and jitter
 
-   ```bash
-   docker compose up -d --build
-   docker compose ps
-   curl -I http://127.0.0.1:8080/
-   ```
+The application interpolates dBc/Hz linearly against log-frequency and integrates the resulting linear power over the selected interval:
 
-5. If the VPS has a firewall, allow inbound TCP port 8080. Open `http://<SERVER_IP>:8080/` in your browser, replacing `<SERVER_IP>` with the public IP address of the VPS.
+$$
+A = \int_{f_\mathrm{start}}^{f_\mathrm{end}} 10^{L(f)/10}\,df
+$$
 
-If port 8080 is already occupied, create a `.env` file beside `compose.yaml` containing `SITE_PORT=8081`, then use port 8081 in the firewall rule and browser URL. To restrict the site to the VPS itself for a future Caddy reverse proxy, put `SITE_BIND_ADDRESS=127.0.0.1` in that file. An IP-based HTTP deployment has no HTTPS; adding a domain and routing it through Caddy is the next step when you want TLS.
+| Result | Formula |
+| --- | --- |
+| Integrated SSB noise power | $10\log_{10}(A)$ dBc |
+| RMS phase | $\sqrt{2A}\,180/\pi$ degrees |
+| RMS timing jitter | $\sqrt{2A}/(2\pi f_0)$ seconds |
 
-## Measurement data
+Here, $L(f)$ is SSB phase noise in dBc/Hz and $f_0$ is the positive carrier frequency entered in Hz for jitter calculations. The factor of two converts integrated SSB noise into phase variance.
 
-The first column contains positive frequency offsets in Hz. Each additional column represents a phase noise trace in dBc/Hz. The table starts with 100 rows and two columns. You can edit headers, add rows or columns, select a trace to change its color or remove it, and paste blocks from a spreadsheet. Pasting beyond the current table size expands it automatically. Incomplete rows and non-positive offsets are not plotted.
+At least two valid points at distinct frequencies are needed for a nonzero integration interval. Custom bounds are clipped independently to each trace's measured range, with no extrapolation. Hiding a trace in the legend affects the chart; its integration result remains available.
 
-The chart uses a logarithmic frequency axis. Traces receive distinct colors automatically, and you can select a trace in the input panel to change its color. Click a legend entry to hide or show its trace; this choice persists while editing data or changing axis notation. Hover to inspect point values, scroll to zoom, or right-drag across the plot to select a zoom area. Use **Reset zoom** to return to the full range.
+### Ideal carrier-frequency scaling
 
-## Phase noise scaling
+$$
+L_\mathrm{scaled}(f) = L_\mathrm{original}(f) + 20\log_{10}\left(\frac{f_\mathrm{target}}{f_\mathrm{source}}\right)
+$$
 
-Open `/scaling.html`, enter positive source and target carrier frequencies, and paste offset and original dBc/Hz columns. The output column and chart show the ideal result at the same offsets, with `L_scaled = L_original + 20 log10(f_target / f_source)`. For example, 3 GHz to 6 GHz adds about 6.02 dB. The result can be copied as offset and scaled dBc/Hz pairs. This is an ideal multiplier/divider estimate; real RF components can add noise or change the curve shape.
+Both carriers must be positive. Offsets remain unchanged. Doubling the carrier adds about 6.02 dB; halving it subtracts about 6.02 dB. This models ideal multiplication or division of the same signal. Real synthesizers, multipliers, and dividers can introduce additional noise or change the curve shape.
 
-## Integrated phase noise
+## Project structure
 
-The analysis panel displays one result per trace over the full measured range or a custom offset interval. Custom bounds are clipped to each trace's measured range; no values are extrapolated. At least two valid points with distinct frequencies are required.
+| Path | Responsibility |
+| --- | --- |
+| `index.html`, `src/home.ts` | Tool-selection screen |
+| `viewer.html`, `src/main.ts` | Measurement table, multitrace plotting, integration, and jitter |
+| `scaling.html`, `src/scaling.ts` | Ideal frequency scaling and clipboard output |
+| `src/chartZoom.ts` | Shared right-drag chart zoom |
+| `src/input.css` | Tailwind CSS and interface styling |
+| `desktop-assets/` | Desktop frontend branding |
+| `src-tauri/` | Rust shell, capabilities, icons, and bundle configuration |
+| `docs/images/` | Real screenshots and animated demonstration |
 
-Results use three columns and at most two rows. From the seventh trace onward, scroll horizontally in the results area to view the remaining traces.
+Numerical analysis and plotting run in the TypeScript frontend. Rust supplies the Tauri desktop shell and debug logging. The application identifier is `com.phasenoise.workbench`.
 
-Between measured points, dBc/Hz is interpolated linearly against log frequency. Linear power is integrated as `A = ∫10^(L(f)/10) df`:
+## Contributing
 
-- `10 log10(A)` dBc is the integrated single-sideband (SSB) noise power.
-- `√(2A) · 180/π` gives RMS phase in degrees.
-- `√(2A) / (2π f₀)` gives RMS timing jitter in seconds, where `f₀` is the entered carrier frequency.
+Keep changes focused and include steps to reproduce reported issues. Before proposing a change, run `npm run build` and check the affected workflow in `npm run tauri dev`.
 
-The factor of two converts SSB noise into total phase variance. See the [Analog Devices explanation](https://www.analog.com/en/resources/analog-dialogue/articles/the-easy-steps-to-calculate-sampling-clock-jitter-for-isolated-precision-high-speed-daqs.html).
+Created by **Ricgeek**.
