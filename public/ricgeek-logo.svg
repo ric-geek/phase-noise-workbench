@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="240" viewBox="0 0 760 240" role="img" aria-labelledby="title desc">
+  <title id="title">Ricgeek logo concept</title>
+  <desc id="desc">A circuit chip containing a stylized R and phase noise curve, with radio frequency arcs beside the Ricgeek wordmark.</desc>
+  <defs>
+    <linearGradient id="chip" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1A3650"/><stop offset="1" stop-color="#101B2C"/></linearGradient>
+    <linearGradient id="trace" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#22D3EE"/><stop offset="1" stop-color="#A78BFA"/></linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+  </defs>
+  <rect width="760" height="240" rx="28" fill="#0B1220"/>
+  <circle cx="120" cy="116" r="92" fill="#22D3EE" opacity=".1" filter="url(#glow)"/>
+  <g stroke="#46677B" stroke-width="6" stroke-linecap="round">
+    <path d="M61 35V20 M94 35V20 M127 35V20 M160 35V20 M61 201v-15 M94 201v-15 M127 201v-15 M160 201v-15"/>
+    <path d="M35 61H20 M35 94H20 M35 127H20 M35 160H20 M201 61h-15 M201 94h-15 M201 127h-15 M201 160h-15"/>
+  </g>
+  <rect x="35" y="35" width="151" height="151" rx="24" fill="url(#chip)" stroke="#3F6D82" stroke-width="3"/>
+  <path d="M70 154V72h47c20 0 31 8 31 24s-11 24-31 24H70m46 0 34 34" fill="none" stroke="#EAF7FB" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M49 159 70 148 87 154 101 134 117 141 134 122 149 126 171 106" fill="none" stroke="url(#trace)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#22D3EE"><circle cx="49" cy="159" r="4"/><circle cx="101" cy="134" r="4"/><circle cx="171" cy="106" r="4"/></g>
+  <path d="M170 58a24 24 0 0 1 24 24 M170 46a36 36 0 0 1 36 36" fill="none" stroke="#A78BFA" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+  <text x="235" y="125" fill="#F1F7FC" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="78" font-weight="700" letter-spacing="-5">ric<tspan fill="#22D3EE">geek</tspan></text>
+  <text x="241" y="157" fill="#91A9BE" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="5">RF ENGINEERING TOOLS</text>
+</svg>

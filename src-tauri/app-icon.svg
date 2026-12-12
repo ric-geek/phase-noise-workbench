@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="Phase Noise Workbench">
+  <defs>
+    <linearGradient id="background" x2="1" y2="1"><stop stop-color="#152a43"/><stop offset="1" stop-color="#0b1220"/></linearGradient>
+    <linearGradient id="trace" x2="1" y2="0"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+  </defs>
+  <rect x="48" y="48" width="928" height="928" rx="210" fill="url(#background)"/>
+  <rect x="126" y="126" width="772" height="772" rx="154" fill="none" stroke="#39546d" stroke-width="18"/>
+  <path d="M214 752V278 M214 752H806" fill="none" stroke="#a8bfd0" stroke-width="25" stroke-linecap="round"/>
+  <path d="M225 378 C285 382 301 440 350 450 S440 523 498 531 S579 587 629 614 S713 677 800 684" fill="none" stroke="url(#trace)" stroke-width="34" stroke-linecap="round"/>
+  <path d="M225 459 C290 465 319 516 376 524 S460 576 515 599 S633 646 687 702 S752 724 800 734" fill="none" stroke="#fbbf24" stroke-width="23" stroke-linecap="round" opacity=".95"/>
+  <g fill="#22d3ee"><circle cx="225" cy="378" r="24"/><circle cx="498" cy="531" r="24"/><circle cx="800" cy="684" r="24"/></g>
+  <path d="M682 241a112 112 0 0 1 112 112 M682 185a168 168 0 0 1 168 168" fill="none" stroke="#a78bfa" stroke-width="21" stroke-linecap="round"/>
+</svg>

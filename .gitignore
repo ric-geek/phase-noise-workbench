@@ -1,0 +1,27 @@
+# Node.js
+node_modules/
+.npm-cache/
+dist/
+*.tsbuildinfo
+
+# Rust / Tauri
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# IDE
+.idea/
+.vscode/
+.vs/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Operating systems
+.DS_Store
+Thumbs.db
+Desktop.ini
